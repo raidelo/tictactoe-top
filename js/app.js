@@ -82,8 +82,11 @@ function createStartNewGameButton() {
  */
 function createPlayerNamesDiv() {
   const player1Row = createPlayerNameRow("Player 1", "X");
+  player1Row.classList.add("player-name-row");
   const player2Row = createPlayerNameRow("Player 2", "O");
+  player2Row.classList.add("player-name-row");
   const div = cElement("div");
+  div.classList.add("player-names");
   div.append(player1Row, player2Row);
   return div;
 }

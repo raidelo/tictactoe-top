@@ -66,3 +66,15 @@
   flex-direction: column;
   gap: 12px;
 }
+
+/* Player names */
+.player-names {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.player-name-row {
+  display: flex;
+  gap: 8px;
+}
