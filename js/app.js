@@ -135,12 +135,6 @@ function createGrid() {
   const grid = cElement("div");
   grid.id = "board";
 
-  for (let i = 0; i < 9; i++) {
-    const cell = cElement("div");
-    cell.classList.add("cell");
-    grid.append(cell);
-  }
-
   return grid;
 }
 
@@ -204,12 +198,79 @@ function createUI() {
   root.append(firstCol, mainCol, lastCol);
 }
 
+/**
+ *
+ * @param {"X" | "O"} symbol
+ * @returns {HTMLImageElement}
+ */
+function getSymbol(symbol) {
+  const m = { X: "cross", O: "circle" };
+  const img = cElement("img");
+  img.setAttribute("src", `../static/${m[symbol]}.svg`);
+  return img;
+}
+
+/**
+ *
+ * @param {Board} board
+ */
+function renderBoard(board) {
+  const grid = $("#board");
+  grid.replaceChildren();
+
+  for (const [rowI, row] of board.entries()) {
+    for (const [colI, col] of row.entries()) {
+      const cell = cElement("div");
+      cell.classList.add("cell");
+      cell.dataset.row = rowI;
+      cell.dataset.column = colI;
+      if (col === "X" || col === "O") {
+        cell.replaceChildren(getSymbol(col));
+      }
+      grid.append(cell);
+    }
+  }
+}
+
+/**
+ *
+ * @param {Event} event
+ * @param {TicTacToe} ticTacToe
+ */
+function mainClickHandler(event, ticTacToe) {
+  const target = event.target;
+  if (!isHTMLElement(target)) return;
+
+  if (target.matches(".cell")) {
+    const row = Number.parseInt(target.dataset.row);
+    const column = Number.parseInt(target.dataset.column);
+    ticTacToe.play(row, column);
+    renderBoard(ticTacToe.board());
+  }
+}
+
+/**
+ *
+ * @param {any} element
+ * @returns {element is HTMLElement}
+ */
+function isHTMLElement(element) {
+  return element instanceof HTMLElement;
+}
+
 function main() {
   let [player1, player2] = ["X", "O"];
 
   let ticTacToe = createTicTacToe(player1, player2);
 
   createUI();
+
+  renderBoard(ticTacToe.board());
+
+  const root = $("#root");
+  root.addEventListener("click", (event) => {
+    mainClickHandler(event, ticTacToe);
+  });
 }
 
 main();
