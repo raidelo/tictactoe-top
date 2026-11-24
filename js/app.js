@@ -111,9 +111,11 @@ function createPlayerNameRow(playerLabel, playerSymbol) {
  */
 function createGrid() {
   const grid = cElement("div");
+  grid.id = "board";
 
   for (let i = 0; i < 9; i++) {
     const cell = cElement("div");
+    cell.classList.add("cell");
     grid.append(cell);
   }
 
@@ -163,11 +165,14 @@ function createUI() {
   const summary = createSummaryDiv();
 
   const firstCol = cElement("div");
+  firstCol.classList.add("first-col");
 
   const mainCol = cElement("div");
+  mainCol.classList.add("main-col");
   mainCol.append(startNewGame, grid, summary);
 
   const lastCol = cElement("div");
+  lastCol.classList.add("last-col");
   lastCol.append(playerNames);
 
   root.append(firstCol, mainCol, lastCol);

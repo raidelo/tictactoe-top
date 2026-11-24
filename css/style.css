@@ -1,0 +1,37 @@
+:root {
+  --board-border-radius: 10px;
+  --board-inner-separation: 4px;
+}
+
+#root {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  align-items: center;
+  min-height: 100vh;
+}
+
+/* Board */
+
+#board {
+  display: grid;
+  grid-template: repeat(3, 1fr) / repeat(3, 1fr);
+  width: 33vh;
+  height: 33vh;
+  gap: var(--board-inner-separation);
+  border-radius: var(--board-border-radius);
+  border: 2px solid lightblue;
+  padding: var(--board-inner-separation);
+}
+
+.cell {
+  background-color: lightblue;
+  border-radius: var(--board-border-radius);
+}
+
+/* Main Column */
+
+.main-col {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
