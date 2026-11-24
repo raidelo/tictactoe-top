@@ -28,6 +28,21 @@
   border-radius: var(--board-border-radius);
 }
 
+/* Main button */
+
+#main-button {
+  padding: 6px 12px;
+  align-self: center;
+  border-radius: 8px;
+  border: none;
+  background-color: lightskyblue;
+
+  > span {
+    font-size: 1.2em;
+    font-weight: bold;
+  }
+}
+
 /* Summary */
 
 .summary {

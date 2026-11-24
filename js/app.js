@@ -70,6 +70,7 @@ function createStartNewGameButton() {
   const label = cElement("span");
   label.textContent = "Start new game";
   const button = cElement("button");
+  button.id = "main-button";
   button.type = "button";
   button.append(label);
   return button;
