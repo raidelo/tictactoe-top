@@ -50,10 +50,135 @@ function createTicTacToe(player1, player2) {
   };
 }
 
+/**
+ *
+ * @param {string} selector
+ */
+function $(selector) {
+  const node = document.querySelector(selector);
+  if (!node) throw `Element with selector \`${selector}\` not found`;
+  return node;
+}
+
+const cElement = (tag) => document.createElement(tag);
+
+/**
+ *
+ * @returns {HTMLButtonElement}
+ */
+function createStartNewGameButton() {
+  const label = cElement("span");
+  label.textContent = "Start new game";
+  const button = cElement("button");
+  button.type = "button";
+  button.append(label);
+  return button;
+}
+
+/**
+ *
+ * @returns {HTMLDivElement}
+ */
+function createPlayerNamesDiv() {
+  const player1Row = createPlayerNameRow("Player 1", "X");
+  const player2Row = createPlayerNameRow("Player 2", "O");
+  const div = cElement("div");
+  div.append(player1Row, player2Row);
+  return div;
+}
+
+/**
+ *
+ * @param {string} playerLabel
+ * @param {string} playerSymbol
+ * @returns {HTMLDivElement}
+ */
+function createPlayerNameRow(playerLabel, playerSymbol) {
+  const label = cElement("span");
+  label.textContent = playerLabel;
+  const input = cElement("input");
+  input.type = "text";
+  const symbol = cElement("span");
+  symbol.textContent = playerSymbol;
+  const div = cElement("div");
+  div.append(label, input, symbol);
+  return div;
+}
+
+/**
+ *
+ * @returns {HTMLDivElement}
+ */
+function createGrid() {
+  const grid = cElement("div");
+
+  for (let i = 0; i < 9; i++) {
+    const cell = cElement("div");
+    grid.append(cell);
+  }
+
+  return grid;
+}
+
+/**
+ *
+ * @param {string} player1
+ * @param {string} player2
+ * @returns {HTMLDivElement}
+ */
+function createSummaryDiv(player1 = "Player 1", player2 = "Player 2") {
+  const player1Col = createCol(player1);
+  const drawsCol = createCol("Draws");
+  const player2Col = createCol(player2);
+
+  const div = cElement("div");
+  div.append(player1Col, drawsCol, player2Col);
+  return div;
+}
+
+/**
+ *
+ * @param {string} label
+ * @returns {HTMLDivElement}
+ * */
+function createCol(label) {
+  const l = cElement("span");
+  l.textContent = label;
+  const counter = cElement("span");
+  counter.textContent = "0";
+  const div = cElement("div");
+  div.append(l, counter);
+  return div;
+}
+
+function createUI() {
+  const root = $("#root");
+
+  const startNewGame = createStartNewGameButton();
+
+  const playerNames = createPlayerNamesDiv();
+
+  const grid = createGrid();
+
+  const summary = createSummaryDiv();
+
+  const firstCol = cElement("div");
+
+  const mainCol = cElement("div");
+  mainCol.append(startNewGame, grid, summary);
+
+  const lastCol = cElement("div");
+  lastCol.append(playerNames);
+
+  root.append(firstCol, mainCol, lastCol);
+}
+
 function main() {
   let [player1, player2] = ["X", "O"];
 
   let ticTacToe = createTicTacToe(player1, player2);
+
+  createUI();
 }
 
 main();
