@@ -1,6 +1,15 @@
 const EMPTY_CELL = " ";
 
 /** @typedef {string[][]} Board */
+/** @typedef {{
+ * currentTurn: () => string,
+ * play: (row: number, column: number) => undefined,
+ * showBoard: () => string,
+ * board: () => string[][],
+ * player1: () => string,
+ * player2: () => string
+ * }} TicTacToe
+ * */
 
 /**
  *
@@ -46,6 +55,15 @@ function createTicTacToe(player1, player2) {
       }
       board[row][column] = currentTurn;
       currentTurn = currentTurn === player1 ? player2 : player1;
+    },
+    board() {
+      return board;
+    },
+    player1() {
+      return player1;
+    },
+    player2() {
+      return player2;
     },
   };
 }
