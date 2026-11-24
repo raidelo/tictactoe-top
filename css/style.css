@@ -28,6 +28,21 @@
   border-radius: var(--board-border-radius);
 }
 
+/* Summary */
+
+.summary {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.player1-summary,
+.player2-summary,
+.draws-summary {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
 /* Main Column */
 
 .main-col {

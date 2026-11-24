@@ -130,10 +130,14 @@ function createGrid() {
  */
 function createSummaryDiv(player1 = "Player 1", player2 = "Player 2") {
   const player1Col = createCol(player1);
+  player1Col.classList.add("player1-summary");
   const drawsCol = createCol("Draws");
+  drawsCol.classList.add("draws-summary");
   const player2Col = createCol(player2);
+  player2Col.classList.add("player2-summary");
 
   const div = cElement("div");
+  div.classList.add("summary");
   div.append(player1Col, drawsCol, player2Col);
   return div;
 }
