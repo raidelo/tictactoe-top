@@ -79,6 +79,14 @@ body {
     width: 100%;
     height: 100%;
   }
+
+  > .symbol-x {
+    color: var(--player-x);
+  }
+
+  > .symbol-o {
+    color: var(--player-o);
+  }
 }
 
 /* Main button */

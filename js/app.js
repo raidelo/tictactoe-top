@@ -2,14 +2,14 @@ const EMPTY_CELL = " ";
 
 const CROSS = `
 <svg width="100" height="100" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
-  <line x1="9" y1="9" x2="23" y2="23" stroke="#000000" stroke-width="3.5" stroke-linecap="round"/>
-  <line x1="23" y1="9" x2="9" y2="23" stroke="#000000" stroke-width="3.5" stroke-linecap="round"/>
+  <line x1="9" y1="9" x2="23" y2="23" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/>
+  <line x1="23" y1="9" x2="9" y2="23" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/>
 </svg>
 `;
 
 const CIRCLE = `
 <svg width="100" height="100" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
-  <circle cx="16" cy="16" r="11" fill="none" stroke="#000000" stroke-width="3.5" stroke-linecap="round"/>
+  <circle cx="16" cy="16" r="11" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/>
 </svg>
 `;
 
@@ -223,6 +223,7 @@ function getSymbol(symbol) {
   const svg = wrapper.firstElementChild;
   if (!(svg instanceof SVGElement))
     throw new Error(`Invalid SVG for ${symbol}`);
+  svg.classList.add(`symbol-${symbol.toLowerCase()}`);
   return svg;
 }
 
