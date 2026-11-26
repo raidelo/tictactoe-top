@@ -113,9 +113,7 @@ function createStartNewGameButton() {
  */
 function createPlayerNamesDiv() {
   const player1Row = createPlayerNameRow("Player 1", "X");
-  player1Row.classList.add("player-name-row");
   const player2Row = createPlayerNameRow("Player 2", "O");
-  player2Row.classList.add("player-name-row");
   const div = cElement("div");
   div.classList.add("player-names");
   div.append(player1Row, player2Row);
@@ -137,6 +135,7 @@ function createPlayerNameRow(playerLabel, playerSymbol) {
   symbol.textContent = playerSymbol;
   const div = cElement("div");
   div.append(label, input, symbol);
+  div.classList.add("player-name-row");
   return div;
 }
 
@@ -158,13 +157,9 @@ function createGrid() {
  * @returns {HTMLDivElement}
  */
 function createSummaryDiv(player1 = "Player 1", player2 = "Player 2") {
-  const player1Col = createCol(player1);
-  player1Col.classList.add("player1-summary");
-  const drawsCol = createCol("Draws");
-  drawsCol.classList.add("draws-summary");
-  const player2Col = createCol(player2);
-  player2Col.classList.add("player2-summary");
-
+  const player1Col = createSummaryColumn(player1, "player1-summary");
+  const drawsCol = createSummaryColumn("Draws", "draws-summary");
+  const player2Col = createSummaryColumn(player2, "player2-summary");
   const div = cElement("div");
   div.classList.add("summary");
   div.append(player1Col, drawsCol, player2Col);
@@ -174,15 +169,17 @@ function createSummaryDiv(player1 = "Player 1", player2 = "Player 2") {
 /**
  *
  * @param {string} label
+ * @param {string} className
  * @returns {HTMLDivElement}
  * */
-function createCol(label) {
+function createSummaryColumn(label, className) {
   const l = cElement("span");
   l.textContent = label;
   const counter = cElement("span");
   counter.textContent = "0";
   const div = cElement("div");
   div.append(l, counter);
+  div.classList.add(className);
   return div;
 }
 
