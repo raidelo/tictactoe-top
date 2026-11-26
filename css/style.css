@@ -30,10 +30,16 @@
   --button-fg-color: #0f1115;
 }
 
+@font-face {
+  font-family: Inter;
+  src: url("../static/Inter-VariableFont_opsz,wght.ttf");
+}
+
 body {
   margin: 0;
   background-color: var(--bg);
   color: var(--text);
+  font-family: Inter, system-ui, sans-serif;
 }
 
 #root {
