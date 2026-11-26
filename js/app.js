@@ -112,8 +112,8 @@ function createStartNewGameButton() {
  * @returns {HTMLDivElement}
  */
 function createPlayerNamesDiv() {
-  const player1Row = createPlayerNameRow("Player 1", "X");
-  const player2Row = createPlayerNameRow("Player 2", "O");
+  const player1Row = createPlayerNameRow("X");
+  const player2Row = createPlayerNameRow("O");
   const div = cElement("div");
   div.classList.add("player-names");
   div.append(player1Row, player2Row);
@@ -122,19 +122,15 @@ function createPlayerNamesDiv() {
 
 /**
  *
- * @param {string} playerLabel
- * @param {string} playerSymbol
+ * @param {"X" | "O"} playerSymbol
  * @returns {HTMLDivElement}
  */
-function createPlayerNameRow(playerLabel, playerSymbol) {
-  const label = cElement("span");
-  label.textContent = playerLabel;
+function createPlayerNameRow(playerSymbol) {
+  const symbol = getSymbol(playerSymbol);
   const input = cElement("input");
   input.type = "text";
-  const symbol = cElement("span");
-  symbol.textContent = playerSymbol;
   const div = cElement("div");
-  div.append(label, input, symbol);
+  div.append(symbol, input);
   div.classList.add("player-name-row");
   return div;
 }

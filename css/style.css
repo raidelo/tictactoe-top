@@ -79,14 +79,6 @@ body {
     width: 100%;
     height: 100%;
   }
-
-  > .symbol-x {
-    color: var(--player-x);
-  }
-
-  > .symbol-o {
-    color: var(--player-o);
-  }
 }
 
 /* Main button */
@@ -156,6 +148,12 @@ body {
 .player-name-row {
   display: flex;
   gap: 8px;
+  align-items: center;
+
+  > svg {
+    width: 1.8rem;
+    height: 1.8rem;
+  }
 
   > input {
     background-color: var(--surface);
@@ -173,4 +171,12 @@ body {
       border-color: var(--cell-focus);
     }
   }
+}
+
+.symbol-x {
+  color: var(--player-x);
+}
+
+.symbol-o {
+  color: var(--player-o);
 }
