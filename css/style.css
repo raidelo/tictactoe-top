@@ -1,6 +1,39 @@
 :root {
   --board-border-radius: 10px;
   --board-inner-separation: 4px;
+
+  /* Base */
+  --bg: #0f1115;
+  --surface: #1a1d23;
+  --surface-elev: #23272f;
+  --border: #2e333d;
+  --grid-line: #4b5263;
+
+  /* Text */
+  --text: #f4f4f5;
+  --text-muted: #9ca3af;
+
+  /* Players */
+  --player-x: #38bdf8;
+  --player-o: #fb7185;
+  --draw: #fbbf24;
+
+  /* Interaction */
+  --cell-hover: #1e293b;
+  --cell-focus: #38bdf8;
+  --glow-x: rgba(56, 189, 248, 0.25);
+  --glow-o: rgba(251, 113, 133, 0.25);
+
+  /* Button */
+  --button-bg-color: #22c55e;
+  --button-bg-color-hover: #4ade80;
+  --button-fg-color: #0f1115;
+}
+
+body {
+  margin: 0;
+  background-color: var(--bg);
+  color: var(--text);
 }
 
 #root {
@@ -20,17 +53,21 @@
   height: 33vh;
   gap: var(--board-inner-separation);
   border-radius: var(--board-border-radius);
-  border: 2px solid lightblue;
+  border: 2px solid var(--border);
   padding: var(--board-inner-separation);
 }
 
 .cell {
-  background-color: lightblue;
+  background-color: var(--surface);
   border-radius: var(--board-border-radius);
   display: grid;
   place-content: center;
-
   padding: 6px;
+  transition: background-color 120ms ease;
+
+  &:hover {
+    background-color: var(--cell-hover);
+  }
 
   > img {
     width: 100%;
@@ -45,7 +82,14 @@
   align-self: center;
   border-radius: 8px;
   border: none;
-  background-color: lightskyblue;
+  background-color: var(--button-bg-color);
+  color: var(--button-fg-color);
+  cursor: pointer;
+  transition: background-color 120ms ease;
+
+  &:hover {
+    background-color: var(--button-bg-color-hover);
+  }
 
   > span {
     font-size: 1.2em;
@@ -68,6 +112,18 @@
   align-items: center;
 }
 
+.player1-summary > span:first-child {
+  color: var(--player-x);
+}
+
+.player2-summary > span:first-child {
+  color: var(--player-o);
+}
+
+.draws-summary > span:first-child {
+  color: var(--draw);
+}
+
 /* Main Column */
 
 .main-col {
@@ -86,4 +142,21 @@
 .player-name-row {
   display: flex;
   gap: 8px;
+
+  > input {
+    background-color: var(--surface);
+    color: var(--text);
+    border: 1.5px solid var(--border);
+    border-radius: 6px;
+    padding: 4px 8px;
+    outline: none;
+
+    &::placeholder {
+      color: var(--text-muted);
+    }
+
+    &:focus-visible {
+      border-color: var(--cell-focus);
+    }
+  }
 }
