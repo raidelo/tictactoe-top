@@ -1,7 +1,6 @@
 const EMPTY_CELL = " ";
 
-const DEFAULT_PLAYER_X_NAME = "Player X";
-const DEFAULT_PLAYER_O_NAME = "Player O";
+const DEFAULT_NAMES = { X: "Player X", O: "Player O" };
 
 const CROSS = `
 <svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
@@ -156,8 +155,8 @@ function createGrid() {
  * @returns {HTMLDivElement}
  */
 function createSummaryDiv(
-  playerX = DEFAULT_PLAYER_X_NAME,
-  playerO = DEFAULT_PLAYER_O_NAME,
+  playerX = DEFAULT_NAMES.X,
+  playerO = DEFAULT_NAMES.O,
 ) {
   const playerXCol = createSummaryColumn(playerX, "player-x-summary");
   const drawsCol = createSummaryColumn("Draws", "draws-summary");
