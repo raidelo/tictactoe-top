@@ -1,7 +1,7 @@
 const EMPTY_CELL = " ";
 
-const DEFAULT_PLAYER_1_NAME = "Player 1";
-const DEFAULT_PLAYER_2_NAME = "Player 2";
+const DEFAULT_PLAYER_X_NAME = "Player X";
+const DEFAULT_PLAYER_O_NAME = "Player O";
 
 const CROSS = `
 <svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
@@ -22,8 +22,8 @@ const CIRCLE = `
  * play: (row: number, column: number) => undefined,
  * showBoard: () => string,
  * board: () => string[][],
- * player1: () => string,
- * player2: () => string
+ * playerX: () => string,
+ * playerO: () => string
  * }} TicTacToe
  * */
 
@@ -46,13 +46,13 @@ function getEmptyBoard(fill) {
 
 /**
  *
- * @param {string} player1
- * @param {string} player2
+ * @param {string} playerX
+ * @param {string} playerO
  * @returns {TicTacToe}
  */
-function createTicTacToe(player1, player2) {
+function createTicTacToe(playerX, playerO) {
   let board = getEmptyBoard(" ");
-  let currentTurn = player1;
+  let currentTurn = playerX;
 
   return {
     currentTurn() {
@@ -70,16 +70,16 @@ function createTicTacToe(player1, player2) {
         throw "Cell already played";
       }
       board[row][column] = currentTurn;
-      currentTurn = currentTurn === player1 ? player2 : player1;
+      currentTurn = currentTurn === playerX ? playerO : playerX;
     },
     board() {
       return board;
     },
-    player1() {
-      return player1;
+    playerX() {
+      return playerX;
     },
-    player2() {
-      return player2;
+    playerO() {
+      return playerO;
     },
   };
 }
@@ -115,11 +115,11 @@ function createStartNewGameButton() {
  * @returns {HTMLDivElement}
  */
 function createPlayerNamesDiv() {
-  const player1Row = createPlayerNameRow("X");
-  const player2Row = createPlayerNameRow("O");
+  const playerXRow = createPlayerNameRow("X");
+  const playerORow = createPlayerNameRow("O");
   const div = cElement("div");
   div.classList.add("player-names");
-  div.append(player1Row, player2Row);
+  div.append(playerXRow, playerORow);
   return div;
 }
 
@@ -151,20 +151,20 @@ function createGrid() {
 
 /**
  *
- * @param {string} player1
- * @param {string} player2
+ * @param {string} playerX
+ * @param {string} playerO
  * @returns {HTMLDivElement}
  */
 function createSummaryDiv(
-  player1 = DEFAULT_PLAYER_1_NAME,
-  player2 = DEFAULT_PLAYER_2_NAME,
+  playerX = DEFAULT_PLAYER_X_NAME,
+  playerO = DEFAULT_PLAYER_O_NAME,
 ) {
-  const player1Col = createSummaryColumn(player1, "player1-summary");
+  const playerXCol = createSummaryColumn(playerX, "player-x-summary");
   const drawsCol = createSummaryColumn("Draws", "draws-summary");
-  const player2Col = createSummaryColumn(player2, "player2-summary");
+  const playerOCol = createSummaryColumn(playerO, "player-o-summary");
   const div = cElement("div");
   div.classList.add("summary");
-  div.append(player1Col, drawsCol, player2Col);
+  div.append(playerXCol, drawsCol, playerOCol);
   return div;
 }
 
@@ -275,9 +275,9 @@ function isHTMLElement(element) {
 }
 
 function main() {
-  let [player1, player2] = ["X", "O"];
+  let [playerX, playerO] = ["X", "O"];
 
-  let ticTacToe = createTicTacToe(player1, player2);
+  let ticTacToe = createTicTacToe(playerX, playerO);
 
   createUI();
 

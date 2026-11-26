@@ -110,8 +110,8 @@ body {
   grid-template-columns: repeat(3, 1fr);
 }
 
-.player1-summary,
-.player2-summary,
+.player-x-summary,
+.player-o-summary,
 .draws-summary {
   display: flex;
   flex-direction: column;
@@ -119,11 +119,11 @@ body {
   gap: 4px;
 }
 
-.player1-summary > span:first-child {
+.player-x-summary > span:first-child {
   color: var(--player-x);
 }
 
-.player2-summary > span:first-child {
+.player-o-summary > span:first-child {
   color: var(--player-o);
 }
 
