@@ -75,7 +75,7 @@ body {
     background-color: var(--cell-hover);
   }
 
-  > img {
+  > svg {
     width: 100%;
     height: 100%;
   }

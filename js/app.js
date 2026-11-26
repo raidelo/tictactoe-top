@@ -1,5 +1,18 @@
 const EMPTY_CELL = " ";
 
+const CROSS = `
+<svg width="100" height="100" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
+  <line x1="9" y1="9" x2="23" y2="23" stroke="#000000" stroke-width="3.5" stroke-linecap="round"/>
+  <line x1="23" y1="9" x2="9" y2="23" stroke="#000000" stroke-width="3.5" stroke-linecap="round"/>
+</svg>
+`;
+
+const CIRCLE = `
+<svg width="100" height="100" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
+  <circle cx="16" cy="16" r="11" fill="none" stroke="#000000" stroke-width="3.5" stroke-linecap="round"/>
+</svg>
+`;
+
 /** @typedef {string[][]} Board */
 /** @typedef {{
  * currentTurn: () => string,
@@ -201,13 +214,16 @@ function createUI() {
 /**
  *
  * @param {"X" | "O"} symbol
- * @returns {HTMLImageElement}
+ * @returns {SVGElement}
  */
 function getSymbol(symbol) {
-  const m = { X: "cross", O: "circle" };
-  const img = cElement("img");
-  img.setAttribute("src", `../static/${m[symbol]}.svg`);
-  return img;
+  const m = { X: CROSS, O: CIRCLE };
+  const wrapper = cElement("div");
+  wrapper.innerHTML = m[symbol];
+  const svg = wrapper.firstElementChild;
+  if (!(svg instanceof SVGElement))
+    throw new Error(`Invalid SVG for ${symbol}`);
+  return svg;
 }
 
 /**
