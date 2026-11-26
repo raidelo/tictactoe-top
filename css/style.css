@@ -116,6 +116,7 @@ body {
   display: flex;
   flex-direction: column;
   align-items: center;
+  gap: 4px;
 }
 
 .player1-summary > span:first-child {
