@@ -77,8 +77,24 @@ function createTicTacToe(playerX, playerO) {
       board[row][column] = currentTurn;
       currentTurn = currentTurn === playerX ? playerO : playerX;
     },
+    playing() {
+      let playing = false;
+      const board = this.board();
+      for (const row of board) {
+        for (const cell of row) {
+          if (cell !== " ") {
+            playing = true;
+            break;
+          }
+        }
+      }
+      return playing;
+    },
     board() {
       return board;
+    },
+    resetBoard() {
+      board = getEmptyBoard(" ");
     },
     playerX() {
       return playerX;
@@ -285,6 +301,16 @@ function renderBoard(board) {
 
 /**
  *
+ * @param {string} text
+ */
+function setPrimaryButtonText(text) {
+  const buttonText = $("#main-button > span");
+  if (!buttonText) return;
+  buttonText.textContent = text;
+}
+
+/**
+ *
  * @param {Event} event
  * @param {TicTacToe} ticTacToe
  */
@@ -296,6 +322,17 @@ function mainClickHandler(event, ticTacToe) {
     const row = Number.parseInt(target.dataset.row);
     const column = Number.parseInt(target.dataset.column);
     ticTacToe.play(row, column);
+    renderBoard(ticTacToe.board());
+    if (ticTacToe.playing()) {
+      setPrimaryButtonText("Restart");
+    } else {
+      setPrimaryButtonText("Start new game");
+    }
+  } else if (target.closest("#main-button")) {
+    if (ticTacToe.playing()) {
+      ticTacToe.resetBoard();
+      setPrimaryButtonText("Start new game");
+    }
     renderBoard(ticTacToe.board());
   } else if (target.closest(".apply-input-button")) {
     const button = target.closest(".apply-input-button");
