@@ -254,7 +254,7 @@ function renderBoard(board) {
  */
 function mainClickHandler(event, ticTacToe) {
   const target = event.target;
-  if (!isHTMLElement(target)) return;
+  if (!isElement(target)) return;
 
   if (target.matches(".cell")) {
     const row = Number.parseInt(target.dataset.row);
@@ -269,8 +269,8 @@ function mainClickHandler(event, ticTacToe) {
  * @param {any} element
  * @returns {element is HTMLElement}
  */
-function isHTMLElement(element) {
-  return element instanceof HTMLElement;
+function isElement(element) {
+  return element instanceof Element;
 }
 
 function main() {
