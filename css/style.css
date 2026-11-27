@@ -85,17 +85,8 @@ body {
 
 #main-button {
   padding: 6px 12px;
-  align-self: center;
   border-radius: 8px;
-  border: none;
-  background-color: var(--button-bg-color);
-  color: var(--button-fg-color);
-  cursor: pointer;
-  transition: background-color 120ms ease;
-
-  &:hover {
-    background-color: var(--button-bg-color-hover);
-  }
+  align-self: center;
 
   > span {
     font-size: 1.2em;
@@ -172,6 +163,17 @@ body {
       border-color: var(--cell-focus);
     }
   }
+
+  > .general-button {
+    border-radius: 4px;
+    display: grid;
+    place-content: center;
+
+    > svg {
+      width: 1.5em;
+      height: 1.5em;
+    }
+  }
 }
 
 .symbol-x {
@@ -180,4 +182,17 @@ body {
 
 .symbol-o {
   color: var(--player-o);
+}
+
+.general-button {
+  padding: 0;
+  border: none;
+  background-color: var(--button-bg-color);
+  color: var(--button-fg-color);
+  cursor: pointer;
+  transition: background-color 120ms ease;
+
+  &:hover {
+    background-color: var(--button-bg-color-hover);
+  }
 }
