@@ -22,10 +22,13 @@ const APPLY = `
 `;
 
 /** @typedef {string[][]} Board */
+/** @typedef {"playing" | "blocked"} GameStatus */
 /** @typedef {{
  * currentTurn: () => string,
  * play: (row: number, column: number) => undefined,
- * playing: () => boolean,
+ * gameStatus: () => GameStatus,
+ * setStatusPlaying: () => undefined,
+ * setStatusBlocked: () => undefined,
  * showBoard: () => string,
  * resetBoard: () => undefined,
  * board: () => string[][],
@@ -60,6 +63,7 @@ function getEmptyBoard(fill) {
 function createTicTacToe(playerX, playerO) {
   let board = getEmptyBoard(" ");
   let currentTurn = playerX;
+  let gameStatus = "blocked";
 
   return {
     currentTurn() {
@@ -79,18 +83,14 @@ function createTicTacToe(playerX, playerO) {
       board[row][column] = currentTurn;
       currentTurn = currentTurn === playerX ? playerO : playerX;
     },
-    playing() {
-      let playing = false;
-      const board = this.board();
-      for (const row of board) {
-        for (const cell of row) {
-          if (cell !== " ") {
-            playing = true;
-            break;
-          }
-        }
-      }
-      return playing;
+    setStatusPlaying() {
+      gameStatus = "playing";
+    },
+    setStatusBlocked() {
+      gameStatus = "blocked";
+    },
+    gameStatus() {
+      return gameStatus;
     },
     board() {
       return board;
@@ -320,29 +320,38 @@ function mainClickHandler(event, ticTacToe) {
   const target = event.target;
   if (!isElement(target)) return;
 
+  const gameStatus = ticTacToe.gameStatus();
+  if (gameStatus === "playing") {
+    setPrimaryButtonText("Restart");
+  } else {
+    setPrimaryButtonText("Start new game");
+  }
+
   if (target.matches(".cell")) {
+    if (gameStatus === "blocked") return;
     const row = Number.parseInt(target.dataset.row);
     const column = Number.parseInt(target.dataset.column);
     ticTacToe.play(row, column);
-    renderBoard(ticTacToe.board());
-    if (ticTacToe.playing()) {
-      setPrimaryButtonText("Restart");
-    } else {
-      setPrimaryButtonText("Start new game");
-    }
   } else if (target.closest("#main-button")) {
-    if (ticTacToe.playing()) {
-      ticTacToe.resetBoard();
-      setPrimaryButtonText("Start new game");
+    switch (gameStatus) {
+      case "playing":
+        ticTacToe.resetBoard();
+        break;
+      case "blocked":
+        setPrimaryButtonText("Restart");
+        ticTacToe.setStatusPlaying();
+        break;
     }
-    renderBoard(ticTacToe.board());
   } else if (target.closest(".apply-input-button")) {
     const button = target.closest(".apply-input-button");
     if (!button) return;
     const targetInput = button.dataset.target;
     if (typeof targetInput !== "string") return;
     applyInputHandler(targetInput);
+    return;
   }
+
+  renderBoard(ticTacToe.board());
 }
 
 /**
