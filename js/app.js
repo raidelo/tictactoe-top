@@ -34,6 +34,7 @@ const APPLY = `
  * board: () => string[][],
  * playerX: () => string,
  * playerO: () => string
+ * leftPlays: () => number
  * winner: () => "X" | "O" | null
  * }} TicTacToe
  * */
@@ -122,6 +123,7 @@ function createTicTacToe(playerX, playerO) {
   let gameStatus = "blocked";
   /** @type {"X" | "O" | null} */
   let winner = null;
+  let leftPlays = 9;
 
   return {
     currentTurn() {
@@ -140,8 +142,14 @@ function createTicTacToe(playerX, playerO) {
       }
       board[row][column] = currentTurn;
       winner = findWinner(board);
-      if (winner) gameStatus = "blocked";
+      if (winner || leftPlays === 1) {
+        gameStatus = "blocked";
+      }
+      leftPlays -= 1;
       currentTurn = currentTurn === playerX ? playerO : playerX;
+    },
+    leftPlays() {
+      return leftPlays;
     },
     setStatusPlaying() {
       gameStatus = "playing";
@@ -157,6 +165,7 @@ function createTicTacToe(playerX, playerO) {
     },
     resetBoard() {
       board = getEmptyBoard(" ");
+      leftPlays = 9;
     },
     playerX() {
       return playerX;
@@ -461,6 +470,9 @@ function mainClickHandler(event, ticTacToe) {
     if (winner) {
       setPrimaryButtonText("Start new game");
       addPointTo(winner);
+    } else if (ticTacToe.leftPlays() === 0) {
+      setPrimaryButtonText("Start new game");
+      addPointTo("DRAW");
     }
   } else if (target.closest("#main-button")) {
     switch (gameStatus) {
