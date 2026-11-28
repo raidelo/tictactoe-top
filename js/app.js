@@ -34,6 +34,7 @@ const APPLY = `
  * board: () => string[][],
  * playerX: () => string,
  * playerO: () => string
+ * winner: () => "X" | "O" | null
  * }} TicTacToe
  * */
 
@@ -56,6 +57,61 @@ function getEmptyBoard(fill) {
 
 /**
  *
+ * @param {string[]} row
+ * @returns {boolean}
+ */
+function isWinningRow(row) {
+  return row[0] === row[1] && row[1] === row[2] && row[0] !== " ";
+}
+
+/**
+ *
+ * @param {number} colIndex
+ * @param {Board} board
+ * @returns {boolean}
+ */
+function isWinningCol(colIndex, board) {
+  return (
+    board[0][colIndex] === board[1][colIndex] &&
+    board[1][colIndex] === board[2][colIndex] &&
+    board[0][colIndex] !== " "
+  );
+}
+
+/**
+ *
+ * @param {Board} board
+ * @returns {"X" | "O" | null}
+ */
+function findWinner(board) {
+  for (const row of board) {
+    if (isWinningRow(row)) {
+      return row[0];
+    }
+  }
+  for (let i = 0; i < 3; i++) {
+    if (isWinningCol(i, board)) {
+      return board[0][i];
+    }
+  }
+  if (
+    board[0][0] === board[1][1] &&
+    board[1][1] === board[2][2] &&
+    board[0][0] !== " "
+  ) {
+    return board[0][0];
+  }
+  if (
+    board[2][0] === board[1][1] &&
+    board[1][1] === board[0][2] &&
+    board[2][0] !== " "
+  ) {
+    return board[2][0];
+  }
+}
+
+/**
+ *
  * @param {string} playerX
  * @param {string} playerO
  * @returns {TicTacToe}
@@ -64,6 +120,8 @@ function createTicTacToe(playerX, playerO) {
   let board = getEmptyBoard(" ");
   let currentTurn = playerX;
   let gameStatus = "blocked";
+  /** @type {"X" | "O" | null} */
+  let winner = null;
 
   return {
     currentTurn() {
@@ -81,6 +139,8 @@ function createTicTacToe(playerX, playerO) {
         throw new Error("Cell already played");
       }
       board[row][column] = currentTurn;
+      winner = findWinner(board);
+      if (winner) gameStatus = "blocked";
       currentTurn = currentTurn === playerX ? playerO : playerX;
     },
     setStatusPlaying() {
@@ -103,6 +163,9 @@ function createTicTacToe(playerX, playerO) {
     },
     playerO() {
       return playerO;
+    },
+    winner() {
+      return winner;
     },
   };
 }
@@ -193,12 +256,19 @@ function createSummaryDiv(
     playerX,
     "player-x-summary",
     "player-x-label",
+    "player-x-score",
   );
-  const drawsCol = createSummaryColumn("Draws", "draws-summary", "draws-label");
+  const drawsCol = createSummaryColumn(
+    "Draws",
+    "draws-summary",
+    "draws-label",
+    "draws-score",
+  );
   const playerOCol = createSummaryColumn(
     playerO,
     "player-o-summary",
     "player-o-label",
+    "player-o-score",
   );
   const div = cElement("div");
   div.classList.add("summary");
@@ -211,14 +281,16 @@ function createSummaryDiv(
  * @param {string} label
  * @param {string} className
  * @param {string} labelID
+ * @param {string} scoreID
  * @returns {HTMLDivElement}
  * */
-function createSummaryColumn(label, className, labelID) {
+function createSummaryColumn(label, className, labelID, scoreID) {
   const l = cElement("span");
   l.textContent = label;
   l.id = labelID;
   const counter = cElement("span");
   counter.textContent = "0";
+  counter.id = scoreID;
   const div = cElement("div");
   div.append(l, counter);
   div.classList.add(className);
@@ -313,6 +385,59 @@ function setPrimaryButtonText(text) {
 
 /**
  *
+ * @param {"X" | "O" | "DRAW" } target
+ * @returns {HTMLSpanElement}
+ */
+function getScoreSpan(target) {
+  let id;
+  if (target === "DRAW") {
+    id = "draws-score";
+  } else {
+    id = `player-${target.toLowerCase()}-score`;
+  }
+  const scoreSpan = $("#" + id);
+  if (!(scoreSpan instanceof HTMLSpanElement))
+    throw new Error("#" + id + " is not of type HTMLSpanElement");
+  return scoreSpan;
+}
+
+/**
+ *
+ * @param {"X" | "O" | "DRAW" } target
+ * @returns {number}
+ */
+function getScore(target) {
+  const scoreSpan = getScoreSpan(target);
+  return Number.parseInt(scoreSpan.textContent);
+}
+
+/**
+ *
+ * @param {"X" | "O" | "DRAW" } target
+ * @param {number} score
+ */
+function setScore(target, score) {
+  const scoreSpan = getScoreSpan(target);
+  scoreSpan.textContent = score;
+}
+
+/**
+ *
+ * @param {"X" | "O" | "DRAW" } winner
+ */
+function addPointTo(winner) {
+  const current = getScore(winner);
+  setScore(winner, current + 1);
+}
+
+function resetScores() {
+  setScore("X", 0);
+  setScore("DRAW", 0);
+  setScore("O", 0);
+}
+
+/**
+ *
  * @param {Event} event
  * @param {TicTacToe} ticTacToe
  */
@@ -332,12 +457,18 @@ function mainClickHandler(event, ticTacToe) {
     const row = Number.parseInt(target.dataset.row);
     const column = Number.parseInt(target.dataset.column);
     ticTacToe.play(row, column);
+    const winner = ticTacToe.winner();
+    if (winner) {
+      setPrimaryButtonText("Start new game");
+      addPointTo(winner);
+    }
   } else if (target.closest("#main-button")) {
     switch (gameStatus) {
       case "playing":
         ticTacToe.resetBoard();
         break;
       case "blocked":
+        ticTacToe.resetBoard();
         setPrimaryButtonText("Restart");
         ticTacToe.setStatusPlaying();
         break;
