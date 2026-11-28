@@ -78,7 +78,7 @@ function createTicTacToe(playerX, playerO) {
     },
     play(row, column) {
       if (board[row][column] !== EMPTY_CELL) {
-        throw "Cell already played";
+        throw new Error("Cell already played");
       }
       board[row][column] = currentTurn;
       currentTurn = currentTurn === playerX ? playerO : playerX;
@@ -113,7 +113,7 @@ function createTicTacToe(playerX, playerO) {
  */
 function $(selector) {
   const node = document.querySelector(selector);
-  if (!node) throw `Element with selector \`${selector}\` not found`;
+  if (!node) throw new Error(`Element with selector \`${selector}\` not found`);
   return node;
 }
 
