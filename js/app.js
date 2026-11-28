@@ -25,7 +25,9 @@ const APPLY = `
 /** @typedef {{
  * currentTurn: () => string,
  * play: (row: number, column: number) => undefined,
+ * playing: () => boolean,
  * showBoard: () => string,
+ * resetBoard: () => undefined,
  * board: () => string[][],
  * playerX: () => string,
  * playerO: () => string
